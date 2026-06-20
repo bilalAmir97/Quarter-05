@@ -1,0 +1,243 @@
+I am creating a professional Agent Factory AI workflow.
+
+My coding agent is Claude Code.
+
+Your task is NOT to create/update the skills directly as I've already created them through Claude.
+
+Instead, create a production-ready Claude Code concise prompt that will instruct Claude to:
+
+1. Analyze/Verify the existing folder called skills
+
+
+2. Inside the skills folder update:
+
+linkedin_post_skill.md
+design_optimization_skill.md
+master_prompt_skill.md
+
+3. Ensure every skill is reusable
+
+4. Follow best practices for Claude Code Skills
+
+5. Use markdown format
+
+6. Include:
+
+purpose
+instructions
+inputs
+outputs
+examples
+constraints
+
+7. Ensure the LinkedIn Skill covers:
+
+tone
+style
+impact
+hooks
+storytelling
+CTA
+hashtags
+
+8. Ensure the Design Skill covers:
+
+brand guidelines
+typography
+colors/ color palette
+layouts
+theme/style
+Canva optimization (recommendations) 
+
+9. Create a third reusable Master Prompt Skill that combines both skills.
+
+10. After creating all skills, test them using a sample topic and verify they work correctly.
+
+Return ONLY the final Claude Code prompt.
+
+'''''''''''''''''''''''''''''''''''''''''''''''''''
+Your task is to create a reusable, production-ready skill system for an Agent Factory workflow.
+
+  Goal
+
+  Create a folder named skills and add exactly these three Markdown skill files:
+
+  skills/linkedin_post_skill.md
+  skills/design_optimization_skill.md
+  skills/master_prompt_skill.md
+
+  Do not create any other skill files unless absolutely required as a temporary intermediate artifact. If the folder already exists, update its contents safely.
+
+  Requirements
+
+  Build each skill as a reusable, modular, production-quality Claude Code skill in Markdown format.
+
+  Each skill must include these sections:
+
+  Purpose
+  Instructions
+  Inputs
+  Outputs
+  Examples
+  Constraints
+
+  Use clear headings and clean Markdown. Keep the skills self-contained, reusable, and easy for another agent to invoke later.
+
+  Skill 1: LinkedIn Post Skill
+
+  Create linkedin_post_skill.md for generating professional LinkedIn content.
+
+  It must cover:
+
+  tone
+  hooks
+  storytelling
+  CTA
+  hashtags
+
+  The skill should support multiple use cases such as:
+
+  personal brand posts
+  founder updates
+  product launches
+  professional insights
+  engagement-driven posts
+
+  Include guidance for:
+
+  writing strong opening hooks
+  maintaining professional but human tone
+  using concise storytelling structure
+  ending with an effective CTA
+  selecting relevant hashtags without overstuffing
+  Skill 2: Design Optimization Skill
+
+  Create design_optimization_skill.md for improving design prompts, visual direction, and layout quality.
+
+  It must cover:
+
+  brand guidelines
+  typography
+  colors
+  layouts
+  Canva optimization
+
+  The skill should support reusable design work across:
+
+  social graphics
+  marketing visuals
+  thumbnails
+  carousels
+  presentations
+  branded assets
+
+  Include guidance for:
+
+  extracting and applying brand rules
+  choosing typography hierarchy
+  selecting color systems
+  improving layout structure
+  optimizing for Canva-friendly creation
+  keeping designs clean, premium, and conversion-oriented
+  Skill 3: Master Prompt Skill
+
+  Create master_prompt_skill.md as a reusable coordinator skill that combines the LinkedIn and Design skills.
+
+  It must:
+
+  combine both skills into one workflow
+  accept a topic, audience, goal, and format
+  decide when to generate LinkedIn copy, design direction, or both
+  keep outputs consistent and aligned
+  use both subordinate skills logically
+  be reusable for different tasks and industries
+
+  This master skill should act as a high-level orchestrator that produces a unified, production-ready result using the other two skills.
+
+  Best Practices
+
+  Follow best practices for Claude Code Skills:
+
+  write for reuse, not one-off output
+  make instructions explicit and operational
+  keep sections structured and easy to scan
+  avoid vague language
+  define expected inputs and outputs precisely
+  include examples that are practical and realistic
+  include constraints that prevent low-quality or off-brand outputs
+  ensure the skills are compatible with future automation and agent workflows
+  use consistent terminology across all three files
+  Testing Requirement
+
+  After creating all three skill files, test them using a sample topic.
+
+  Use this sample topic for validation:
+
+  Launch of a new AI workflow service for small businesses
+
+  Test the skills by verifying that they can produce:
+
+  a strong LinkedIn post
+  a design direction or creative brief
+  a combined master prompt output
+
+  Your test should confirm that:
+
+  the LinkedIn skill produces a professional post with a hook, story, CTA, and hashtags
+  the Design skill produces clear brand, typography, color, layout, and Canva guidance
+  the Master Prompt skill correctly combines both into one reusable workflow
+
+  If any skill is weak, incomplete, or inconsistent, revise it before finishing.
+
+  Final Output
+
+  When done:
+
+  ensure the skills folder exists
+  ensure all three Markdown files are present
+  ensure the content is production-ready and reusable
+  verify the skills with the sample topic
+  then stop
+
+---------------------------------------------------
+
+Analyze and verify the existing `skills` folder. Update the three markdown files inside it (`linkedin_post_skill.md`, `design_optimization_skill.md`, and `master_prompt_skill.md`) to ensure they are highly reusable, follow Claude Code Skills best practices, use Markdown formatting, and strictly include the following sections: `Purpose`, `Instructions`, `Inputs`, `Outputs`, `Examples`, and `Constraints`.
+
+
+
+Apply the following specific updates:
+
+
+
+    1. **`linkedin_post_skill.md`**: Update the instructions to explicitly cover tone, style, impact, scroll-stopping hooks, storytelling frameworks, compelling CTAs, and relevant hashtags.
+
+
+
+    2. **`design_optimization_skill.md`**: Update the instructions to explicitly cover brand guidelines, typography matching, colors/color palettes, layout structuring, theme/style definitions, and specific Canva optimization recommendations.
+
+
+
+    3. **`master_prompt_skill.md`**: Update this orchestrator skill so that it first prompts the user to provide:
+
+    * Topic ( auto suggestion/recommendations by claude code)
+    * Target audience (  auto suggestion/recommendations by claude code)
+    * Design format (e.g., carousel, hero image,etc)
+    * Aspect ratio or dimensions (e.g., landscape, portrait,etc)
+    * Design type (e.g., posters, cards, logo, cover photo, thumbnails,etc)
+    * Design style (e.g., minimalist, SaaS-based, modern, vintage, future tech savvy, classic, etc)
+    * LinkedIn custom Template (optional)
+
+
+    Once the user provides these inputs, the skill must automatically generate a high-quality LinkedIn post and an
+    optimized Canva design brief based on those exact parameters.
+
+
+    After saving the updates to all three skills, execute a test run using the `master_prompt_skill.md`. When it prompts for inputs, provide parameters to discuss the process of building this exact AI workflow. During this test execution, enforce the following constraints on the outputs:
+
+* The generated **LinkedIn post** MUST clearly explain the complete workflow: Connecting the Canva MCP Server to Claude Code, creating specialized reusable skills, and using those skills to generate both the LinkedIn content and Canva design. It must include a strong hook, storytelling elements, a professional tone, a clear CTA, and relevant hashtags.
+
+* The generated **Canva design brief** MUST include specific typography, a color palette, layout structure, brand guidelines, and Canva optimization recommendations.
+
+Finally, take the generated Canva design brief and utilize our connected Canva MCP server to automatically propose 3 design drafts. Verify and report that the end-to-end workflow functions correctly.
+
+
