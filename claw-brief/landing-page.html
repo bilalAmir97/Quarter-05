@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Meeting Assistant | OpenClaw</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-tertiary: #1e1e2e;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --text-primary: #f8f9fa;
+            --text-secondary: #a0a0b0;
+            --text-muted: #606070;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .pipeline-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 4rem auto;
+            flex-wrap: wrap;
+            max-width: 900px;
+        }
+
+        .pipeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            min-width: 140px;
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-step:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2);
+        }
+
+        .pipeline-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .pipeline-arrow {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .pipeline-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* How It Works Section */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .workflow-card {
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workflow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .workflow-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .workflow-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .workflow-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent);
+            border-radius: 8px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .workflow-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .workflow-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Milestones Section */
+        .milestones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .milestone-card {
+            padding: 2.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .milestone-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .milestone-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .milestone-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            border-radius: 12px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.875rem;
+            border-radius: 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .status-complete {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-partial {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .milestone-title {
+            font-size: 1.375rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .milestone-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Integrations Section */
+        .integrations {
+            background: var(--bg-secondary);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .integrations-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .integration-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .integration-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .integration-badge:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .integration-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* Sample Output Section */
+        .sample-output {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .chat-bubble {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            color: var(--text-primary);
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chat-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .chat-name {
+            font-weight: 600;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .footer-links {
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .pipeline-visual {
+                flex-direction: column;
+            }
+
+            .pipeline-arrow {
+                transform: rotate(90deg);
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--accent);
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label">OpenClaw AI Meeting Assistant</div>
+                <h1>Turn Meetings into Action, Automatically</h1>
+                <p class="hero-subtitle">
+                    Live meeting transcripts → summaries, action items, Trello tasks, and daily briefings — fully automated through intelligent orchestration
+                </p>
+
+                <div class="pipeline-visual">
+                    <div class="pipeline-step">
+                        <div class="pipeline-icon">🎤</div>
+                        <div class="pipeline-label">Transcript</div>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-icon">🤖</div>
+                        <div class="pipeline-label">Extract & Summarize</div>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-icon">💬</div>
+                        <div class="pipeline-label">Notify</div>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">
+                        <div class="pipeline-icon">📋</div>
+                        <div class="pipeline-label">Trello + Track</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Four-step automated pipeline from meeting to managed tasks</p>
+            </div>
+
+            <div class="workflow-grid">
+                <div class="workflow-card">
+                    <div class="workflow-number">1</div>
+                    <h3 class="workflow-title">Capture Transcript</h3>
+                    <p class="workflow-description">
+                        Fathom MCP automatically captures meeting transcripts in real-time. Event-driven architecture triggers processing the moment the meeting ends.
+                    </p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">2</div>
+                    <h3 class="workflow-title">Extract & Summarize</h3>
+                    <p class="workflow-description">
+                        LLM-powered extraction generates concise 3-6 sentence summaries covering purpose, key decisions, and open questions, plus structured action items with intelligent deduplication.
+                    </p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">3</div>
+                    <h3 class="workflow-title">Multi-Channel Notify</h3>
+                    <p class="workflow-description">
+                        Combined summary + action items delivered via WhatsApp (primary) or Discord (fallback). Configurable priority routing with graceful error handling.
+                    </p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">4</div>
+                    <h3 class="workflow-title">Trello + Tracking</h3>
+                    <p class="workflow-description">
+                        Automatic Trello card creation with intelligent member assignment via fuzzy matching. Ongoing progress tracking with status-change notifications.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Milestones Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Implementation Milestones</h2>
+                <p class="section-subtitle">Progressive feature set built on OpenClaw</p>
+            </div>
+
+            <div class="milestones-grid">
+                <div class="milestone-card">
+                    <div class="milestone-header">
+                        <div class="milestone-number">M1</div>
+                        <div class="status-badge status-complete">Complete</div>
+                    </div>
+                    <h3 class="milestone-title">Channel Setup</h3>
+                    <p class="milestone-description">
+                        OpenClaw configured with multi-channel communication and event-driven architecture
+                    </p>
+                    <ul class="feature-list">
+                        <li>Multi-channel notification routing configured</li>
+                        <li>WhatsApp primary, Discord fallback</li>
+                        <li>Event-driven Fathom MCP integration</li>
+                        <li>Dual-mode trigger system (events + polling)</li>
+                    </ul>
+                </div>
+
+                <div class="milestone-card">
+                    <div class="milestone-header">
+                        <div class="milestone-number">M2</div>
+                        <div class="status-badge status-complete">Complete</div>
+                    </div>
+                    <h3 class="milestone-title">Meeting Intelligence</h3>
+                    <p class="milestone-description">
+                        Transcript retrieval, summary generation, and action item extraction
+                    </p>
+                    <ul class="feature-list">
+                        <li>LLM-generated 3-6 sentence meeting summaries</li>
+                        <li>Intelligent action item extraction with deduplication</li>
+                        <li>Combined notifications sent to channels</li>
+                    </ul>
+                </div>
+
+                <div class="milestone-card">
+                    <div class="milestone-header">
+                        <div class="milestone-number">M3</div>
+                        <div class="status-badge status-complete">Complete</div>
+                    </div>
+                    <h3 class="milestone-title">Project Management</h3>
+                    <p class="milestone-description">
+                        Trello integration with intelligent task assignment automation
+                    </p>
+                    <ul class="feature-list">
+                        <li>Automatic Trello card creation from action items</li>
+                        <li>Fuzzy matching assigns tasks to team members</li>
+                        <li>Fallback assignee for unmatched owners</li>
+                        <li>Full assignment auditing in card descriptions</li>
+                    </ul>
+                </div>
+
+                <div class="milestone-card">
+                    <div class="milestone-header">
+                        <div class="milestone-number">M4</div>
+                        <div class="status-badge status-complete">Complete</div>
+                    </div>
+                    <h3 class="milestone-title">Daily Executive Assistant</h3>
+                    <p class="milestone-description">
+                        Automated morning briefings and evening reports via heartbeat system
+                    </p>
+                    <ul class="feature-list">
+                        <li>Morning briefing: outstanding items, user tasks, meetings</li>
+                        <li>Evening report: meetings attended, status updates</li>
+                        <li>Time-gated execution (once per day)</li>
+                        <li>State management prevents duplicate sends</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section class="section">
+        <div class="container">
+            <div class="integrations">
+                <h2 class="integrations-title">Powered By</h2>
+                <div class="integration-badges">
+                    <div class="integration-badge">
+                        <div class="integration-icon">🎙️</div>
+                        <span>Fathom MCP</span>
+                    </div>
+                    <div class="integration-badge">
+                        <div class="integration-icon">📋</div>
+                        <span>Trello MCP</span>
+                    </div>
+                    <div class="integration-badge">
+                        <div class="integration-icon">💬</div>
+                        <span>WhatsApp</span>
+                    </div>
+                    <div class="integration-badge">
+                        <div class="integration-icon">💬</div>
+                        <span>Discord</span>
+                    </div>
+                    <div class="integration-badge">
+                        <div class="integration-icon">⚡</div>
+                        <span>OpenClaw Heartbeat</span>
+                    </div>
+                    <div class="integration-badge">
+                        <div class="integration-icon">🤖</div>
+                        <span>LLM Intelligence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Output Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">See It In Action</h2>
+                <p class="section-subtitle">Real example of automated meeting output</p>
+            </div>
+
+            <div class="sample-output">
+                <div class="chat-bubble">
+                    <div class="chat-header">
+                        <div class="chat-avatar">AI</div>
+                        <div class="chat-name">Meeting Assistant</div>
+                    </div>📋 <strong>Meeting Summary: Q3 Planning</strong>
+
+📝 <strong>Summary:</strong>
+The team finalized Q3 priorities focusing on API stability and documentation. Key decision: delay feature X to Q4 for quality assurance. Open question: resource allocation for security audit needs review by next week.
+
+---
+
+<strong>Action Items:</strong>
+
+<strong>John:</strong>
+  • Deploy API v2 to production (Due: Aug 15, 2026)
+  • Schedule follow-up meeting (Due: Aug 1, 2026)
+
+<strong>Sarah:</strong>
+  • Update documentation
+  • Review security audit findings
+
+<strong>Alex:</strong>
+  • Design new dashboard mockups
+
+<em>Total: 5 action items</em>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer/CTA -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h2 class="footer-title">Ready to automate your meetings?</h2>
+                <p class="footer-text">
+                    OpenClaw AI Meeting Assistant is production-ready and fully extensible
+                </p>
+                <a href="https://github.com/anthropics/openclaw" class="cta-button" target="_blank">
+                    View on GitHub
+                </a>
+                <div class="footer-links">
+                    Built with OpenClaw • Powered by Claude • 2026
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
